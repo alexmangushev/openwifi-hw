@@ -1,12 +1,12 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x6A76EC3BD19DC8F2",
+      "boundary_crc": "0x6A76EC3BECDBDE8F",
       "device": "xc7z020clg484-2",
       "name": "system",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "None",
-      "tool_version": "2020.2",
+      "tool_version": "2022.1",
       "validated": "true"
     },
     "design_tree": {
@@ -91,6 +91,7 @@
     "interface_ports": {
       "ddr": {
         "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:ddrx:1.0",
         "vlnv": "xilinx.com:interface:ddrx_rtl:1.0",
         "parameters": {
           "AXI_ARBITRATION_SCHEME": {
@@ -145,6 +146,7 @@
       },
       "fixed_io": {
         "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:display_processing_system7:fixedio:1.0",
         "vlnv": "xilinx.com:display_processing_system7:fixedio_rtl:1.0",
         "parameters": {
           "CAN_DEBUG": {
@@ -155,10 +157,12 @@
       },
       "iic_main": {
         "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:iic:1.0",
         "vlnv": "xilinx.com:interface:iic_rtl:1.0"
       },
       "MDIO_PHY": {
         "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:mdio:1.0",
         "vlnv": "xilinx.com:interface:mdio_rtl:1.0",
         "parameters": {
           "CAN_DEBUG": {
@@ -169,6 +173,7 @@
       },
       "RGMII": {
         "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:rgmii:1.0",
         "vlnv": "xilinx.com:interface:rgmii_rtl:1.0"
       }
     },
@@ -337,7 +342,7 @@
       "axi_ad9361": {
         "vlnv": "analog.com:user:axi_ad9361:1.0",
         "xci_name": "system_axi_ad9361_0",
-        "xci_path": "ip\\system_axi_ad9361_0\\system_axi_ad9361_0.xci",
+        "xci_path": "ip/system_axi_ad9361_0/system_axi_ad9361_0.xci",
         "inst_hier_path": "axi_ad9361",
         "parameters": {
           "ADC_INIT_DELAY": {
@@ -366,7 +371,7 @@
       "util_ad9361_tdd_sync": {
         "vlnv": "analog.com:user:util_tdd_sync:1.0",
         "xci_name": "system_util_ad9361_tdd_sync_0",
-        "xci_path": "ip\\system_util_ad9361_tdd_sync_0\\system_util_ad9361_tdd_sync_0.xci",
+        "xci_path": "ip/system_util_ad9361_tdd_sync_0/system_util_ad9361_tdd_sync_0.xci",
         "inst_hier_path": "util_ad9361_tdd_sync",
         "parameters": {
           "TDD_SYNC_PERIOD": {
@@ -377,7 +382,7 @@
       "util_ad9361_divclk_sel": {
         "vlnv": "xilinx.com:ip:util_reduced_logic:2.0",
         "xci_name": "system_util_ad9361_divclk_sel_0",
-        "xci_path": "ip\\system_util_ad9361_divclk_sel_0\\system_util_ad9361_divclk_sel_0.xci",
+        "xci_path": "ip/system_util_ad9361_divclk_sel_0/system_util_ad9361_divclk_sel_0.xci",
         "inst_hier_path": "util_ad9361_divclk_sel",
         "parameters": {
           "C_SIZE": {
@@ -388,13 +393,13 @@
       "util_ad9361_divclk": {
         "vlnv": "analog.com:user:util_clkdiv:1.0",
         "xci_name": "system_util_ad9361_divclk_0",
-        "xci_path": "ip\\system_util_ad9361_divclk_0\\system_util_ad9361_divclk_0.xci",
+        "xci_path": "ip/system_util_ad9361_divclk_0/system_util_ad9361_divclk_0.xci",
         "inst_hier_path": "util_ad9361_divclk"
       },
       "util_ad9361_adc_fifo": {
         "vlnv": "analog.com:user:util_wfifo:1.0",
         "xci_name": "system_util_ad9361_adc_fifo_0",
-        "xci_path": "ip\\system_util_ad9361_adc_fifo_0\\system_util_ad9361_adc_fifo_0.xci",
+        "xci_path": "ip/system_util_ad9361_adc_fifo_0/system_util_ad9361_adc_fifo_0.xci",
         "inst_hier_path": "util_ad9361_adc_fifo",
         "parameters": {
           "DIN_ADDRESS_WIDTH": {
@@ -414,7 +419,7 @@
       "util_ad9361_adc_pack": {
         "vlnv": "analog.com:user:util_cpack2:1.0",
         "xci_name": "system_util_ad9361_adc_pack_0",
-        "xci_path": "ip\\system_util_ad9361_adc_pack_0\\system_util_ad9361_adc_pack_0.xci",
+        "xci_path": "ip/system_util_ad9361_adc_pack_0/system_util_ad9361_adc_pack_0.xci",
         "inst_hier_path": "util_ad9361_adc_pack",
         "parameters": {
           "NUM_OF_CHANNELS": {
@@ -428,7 +433,7 @@
       "axi_ad9361_dac_fifo": {
         "vlnv": "analog.com:user:util_rfifo:1.0",
         "xci_name": "system_axi_ad9361_dac_fifo_0",
-        "xci_path": "ip\\system_axi_ad9361_dac_fifo_0\\system_axi_ad9361_dac_fifo_0.xci",
+        "xci_path": "ip/system_axi_ad9361_dac_fifo_0/system_axi_ad9361_dac_fifo_0.xci",
         "inst_hier_path": "axi_ad9361_dac_fifo",
         "parameters": {
           "DIN_ADDRESS_WIDTH": {
@@ -445,7 +450,7 @@
       "util_ad9361_dac_upack": {
         "vlnv": "analog.com:user:util_upack2:1.0",
         "xci_name": "system_util_ad9361_dac_upack_0",
-        "xci_path": "ip\\system_util_ad9361_dac_upack_0\\system_util_ad9361_dac_upack_0.xci",
+        "xci_path": "ip/system_util_ad9361_dac_upack_0/system_util_ad9361_dac_upack_0.xci",
         "inst_hier_path": "util_ad9361_dac_upack",
         "parameters": {
           "NUM_OF_CHANNELS": {
@@ -460,14 +465,17 @@
         "interface_ports": {
           "M00_AXI": {
             "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           },
           "M00_AXI1": {
             "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           },
           "S00_AXI": {
             "mode": "Slave",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           }
         },
@@ -573,43 +581,85 @@
           "openofdm_tx_0": {
             "vlnv": "user.org:user:openofdm_tx:1.0",
             "xci_name": "system_openofdm_tx_0_0",
-            "xci_path": "ip\\system_openofdm_tx_0_0\\system_openofdm_tx_0_0.xci",
-            "inst_hier_path": "openwifi_ip/openofdm_tx_0"
+            "xci_path": "ip/system_openofdm_tx_0_0/system_openofdm_tx_0_0.xci",
+            "inst_hier_path": "openwifi_ip/openofdm_tx_0",
+            "interface_ports": {
+              "s00_axi": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Slave",
+                "memory_map_ref": "s00_axi"
+              }
+            }
           },
           "openofdm_rx_0": {
             "vlnv": "user.org:user:openofdm_rx:1.0",
             "xci_name": "system_openofdm_rx_0_0",
-            "xci_path": "ip\\system_openofdm_rx_0_0\\system_openofdm_rx_0_0.xci",
-            "inst_hier_path": "openwifi_ip/openofdm_rx_0"
+            "xci_path": "ip/system_openofdm_rx_0_0/system_openofdm_rx_0_0.xci",
+            "inst_hier_path": "openwifi_ip/openofdm_rx_0",
+            "interface_ports": {
+              "s00_axi": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Slave",
+                "memory_map_ref": "s00_axi"
+              }
+            }
           },
           "xpu_0": {
             "vlnv": "user.org:user:xpu:1.0",
             "xci_name": "system_xpu_0_0",
-            "xci_path": "ip\\system_xpu_0_0\\system_xpu_0_0.xci",
-            "inst_hier_path": "openwifi_ip/xpu_0"
+            "xci_path": "ip/system_xpu_0_0/system_xpu_0_0.xci",
+            "inst_hier_path": "openwifi_ip/xpu_0",
+            "interface_ports": {
+              "s00_axi": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Slave",
+                "memory_map_ref": "s00_axi"
+              }
+            }
           },
           "side_ch_0": {
             "vlnv": "user.org:user:side_ch:1.0",
             "xci_name": "system_side_ch_0_0",
-            "xci_path": "ip\\system_side_ch_0_0\\system_side_ch_0_0.xci",
-            "inst_hier_path": "openwifi_ip/side_ch_0"
+            "xci_path": "ip/system_side_ch_0_0/system_side_ch_0_0.xci",
+            "inst_hier_path": "openwifi_ip/side_ch_0",
+            "interface_ports": {
+              "s00_axi": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Slave",
+                "memory_map_ref": "s00_axi"
+              }
+            }
           },
           "tx_intf_0": {
             "vlnv": "user.org:user:tx_intf:1.0",
             "xci_name": "system_tx_intf_0_0",
-            "xci_path": "ip\\system_tx_intf_0_0\\system_tx_intf_0_0.xci",
-            "inst_hier_path": "openwifi_ip/tx_intf_0"
+            "xci_path": "ip/system_tx_intf_0_0/system_tx_intf_0_0.xci",
+            "inst_hier_path": "openwifi_ip/tx_intf_0",
+            "interface_ports": {
+              "s00_axi": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Slave",
+                "memory_map_ref": "s00_axi"
+              }
+            }
           },
           "rx_intf_0": {
             "vlnv": "user.org:user:rx_intf:1.0",
             "xci_name": "system_rx_intf_0_0",
-            "xci_path": "ip\\system_rx_intf_0_0\\system_rx_intf_0_0.xci",
-            "inst_hier_path": "openwifi_ip/rx_intf_0"
+            "xci_path": "ip/system_rx_intf_0_0/system_rx_intf_0_0.xci",
+            "inst_hier_path": "openwifi_ip/rx_intf_0",
+            "interface_ports": {
+              "s00_axi": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Slave",
+                "memory_map_ref": "s00_axi"
+              }
+            }
           },
           "axi_dma_0": {
             "vlnv": "xilinx.com:ip:axi_dma:7.1",
             "xci_name": "system_axi_dma_0_0",
-            "xci_path": "ip\\system_axi_dma_0_0\\system_axi_dma_0_0.xci",
+            "xci_path": "ip/system_axi_dma_0_0/system_axi_dma_0_0.xci",
             "inst_hier_path": "openwifi_ip/axi_dma_0",
             "parameters": {
               "c_include_mm2s_dre": {
@@ -637,6 +687,38 @@
                 "value": "0"
               }
             },
+            "interface_ports": {
+              "M_AXI_SG": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Master",
+                "address_space_ref": "Data_SG",
+                "base_address": {
+                  "minimum": "0x00000000",
+                  "maximum": "0xFFFFFFFF",
+                  "width": "32"
+                }
+              },
+              "M_AXI_MM2S": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Master",
+                "address_space_ref": "Data_MM2S",
+                "base_address": {
+                  "minimum": "0x00000000",
+                  "maximum": "0xFFFFFFFF",
+                  "width": "32"
+                }
+              },
+              "M_AXI_S2MM": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Master",
+                "address_space_ref": "Data_S2MM",
+                "base_address": {
+                  "minimum": "0x00000000",
+                  "maximum": "0xFFFFFFFF",
+                  "width": "32"
+                }
+              }
+            },
             "addressing": {
               "address_spaces": {
                 "Data_SG": {
@@ -652,41 +734,12 @@
                   "width": "32"
                 }
               }
-            },
-            "interface_ports": {
-              "M_AXI_SG": {
-                "mode": "Master",
-                "address_space_ref": "Data_SG",
-                "base_address": {
-                  "minimum": "0x00000000",
-                  "maximum": "0xFFFFFFFF",
-                  "width": "32"
-                }
-              },
-              "M_AXI_MM2S": {
-                "mode": "Master",
-                "address_space_ref": "Data_MM2S",
-                "base_address": {
-                  "minimum": "0x00000000",
-                  "maximum": "0xFFFFFFFF",
-                  "width": "32"
-                }
-              },
-              "M_AXI_S2MM": {
-                "mode": "Master",
-                "address_space_ref": "Data_S2MM",
-                "base_address": {
-                  "minimum": "0x00000000",
-                  "maximum": "0xFFFFFFFF",
-                  "width": "32"
-                }
-              }
             }
           },
           "axi_dma_1": {
             "vlnv": "xilinx.com:ip:axi_dma:7.1",
             "xci_name": "system_axi_dma_1_0",
-            "xci_path": "ip\\system_axi_dma_1_0\\system_axi_dma_1_0.xci",
+            "xci_path": "ip/system_axi_dma_1_0/system_axi_dma_1_0.xci",
             "inst_hier_path": "openwifi_ip/axi_dma_1",
             "parameters": {
               "c_include_mm2s_dre": {
@@ -714,6 +767,38 @@
                 "value": "0"
               }
             },
+            "interface_ports": {
+              "M_AXI_SG": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Master",
+                "address_space_ref": "Data_SG",
+                "base_address": {
+                  "minimum": "0x00000000",
+                  "maximum": "0xFFFFFFFF",
+                  "width": "32"
+                }
+              },
+              "M_AXI_MM2S": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Master",
+                "address_space_ref": "Data_MM2S",
+                "base_address": {
+                  "minimum": "0x00000000",
+                  "maximum": "0xFFFFFFFF",
+                  "width": "32"
+                }
+              },
+              "M_AXI_S2MM": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+                "mode": "Master",
+                "address_space_ref": "Data_S2MM",
+                "base_address": {
+                  "minimum": "0x00000000",
+                  "maximum": "0xFFFFFFFF",
+                  "width": "32"
+                }
+              }
+            },
             "addressing": {
               "address_spaces": {
                 "Data_SG": {
@@ -729,40 +814,11 @@
                   "width": "32"
                 }
               }
-            },
-            "interface_ports": {
-              "M_AXI_SG": {
-                "mode": "Master",
-                "address_space_ref": "Data_SG",
-                "base_address": {
-                  "minimum": "0x00000000",
-                  "maximum": "0xFFFFFFFF",
-                  "width": "32"
-                }
-              },
-              "M_AXI_MM2S": {
-                "mode": "Master",
-                "address_space_ref": "Data_MM2S",
-                "base_address": {
-                  "minimum": "0x00000000",
-                  "maximum": "0xFFFFFFFF",
-                  "width": "32"
-                }
-              },
-              "M_AXI_S2MM": {
-                "mode": "Master",
-                "address_space_ref": "Data_S2MM",
-                "base_address": {
-                  "minimum": "0x00000000",
-                  "maximum": "0xFFFFFFFF",
-                  "width": "32"
-                }
-              }
             }
           },
           "axi_interconnect_0": {
             "vlnv": "xilinx.com:ip:axi_interconnect:2.1",
-            "xci_path": "ip\\system_axi_interconnect_0_0\\system_axi_interconnect_0_0.xci",
+            "xci_path": "ip/system_axi_interconnect_0_0/system_axi_interconnect_0_0.xci",
             "inst_hier_path": "openwifi_ip/axi_interconnect_0",
             "xci_name": "system_axi_interconnect_0_0",
             "parameters": {
@@ -779,18 +835,22 @@
             "interface_ports": {
               "S00_AXI": {
                 "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "S01_AXI": {
                 "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "S02_AXI": {
                 "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "M00_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               }
             },
@@ -877,7 +937,7 @@
               "xbar": {
                 "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
                 "xci_name": "system_xbar_0",
-                "xci_path": "ip\\system_xbar_0\\system_xbar_0.xci",
+                "xci_path": "ip/system_xbar_0/system_xbar_0.xci",
                 "inst_hier_path": "openwifi_ip/axi_interconnect_0/xbar",
                 "parameters": {
                   "NUM_MI": {
@@ -892,18 +952,21 @@
                 },
                 "interface_ports": {
                   "S00_AXI": {
+                    "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                     "mode": "Slave",
                     "bridges": [
                       "M00_AXI"
                     ]
                   },
                   "S01_AXI": {
+                    "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                     "mode": "Slave",
                     "bridges": [
                       "M00_AXI"
                     ]
                   },
                   "S02_AXI": {
+                    "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                     "mode": "Slave",
                     "bridges": [
                       "M00_AXI"
@@ -915,10 +978,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -969,10 +1034,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -1023,10 +1090,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -1068,7 +1137,7 @@
                   "auto_us": {
                     "vlnv": "xilinx.com:ip:axi_dwidth_converter:2.1",
                     "xci_name": "system_auto_us_0",
-                    "xci_path": "ip\\system_auto_us_0\\system_auto_us_0.xci",
+                    "xci_path": "ip/system_auto_us_0/system_auto_us_0.xci",
                     "inst_hier_path": "openwifi_ip/axi_interconnect_0/s02_couplers/auto_us",
                     "parameters": {
                       "MI_DATA_WIDTH": {
@@ -1080,6 +1149,7 @@
                     },
                     "interface_ports": {
                       "S_AXI": {
+                        "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                         "mode": "Slave",
                         "bridges": [
                           "M_AXI"
@@ -1121,10 +1191,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -1166,7 +1238,7 @@
                   "auto_pc": {
                     "vlnv": "xilinx.com:ip:axi_protocol_converter:2.1",
                     "xci_name": "system_auto_pc_0",
-                    "xci_path": "ip\\system_auto_pc_0\\system_auto_pc_0.xci",
+                    "xci_path": "ip/system_auto_pc_0/system_auto_pc_0.xci",
                     "inst_hier_path": "openwifi_ip/axi_interconnect_0/m00_couplers/auto_pc",
                     "parameters": {
                       "MI_PROTOCOL": {
@@ -1178,6 +1250,7 @@
                     },
                     "interface_ports": {
                       "S_AXI": {
+                        "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                         "mode": "Slave",
                         "bridges": [
                           "M_AXI"
@@ -1223,22 +1296,10 @@
                   "s00_couplers/S_AXI"
                 ]
               },
-              "s00_couplers_to_xbar": {
-                "interface_ports": [
-                  "s00_couplers/M_AXI",
-                  "xbar/S00_AXI"
-                ]
-              },
               "axi_interconnect_0_to_s01_couplers": {
                 "interface_ports": [
                   "S01_AXI",
                   "s01_couplers/S_AXI"
-                ]
-              },
-              "s01_couplers_to_xbar": {
-                "interface_ports": [
-                  "s01_couplers/M_AXI",
-                  "xbar/S01_AXI"
                 ]
               },
               "axi_interconnect_0_to_s02_couplers": {
@@ -1251,6 +1312,18 @@
                 "interface_ports": [
                   "M00_AXI",
                   "m00_couplers/M_AXI"
+                ]
+              },
+              "s00_couplers_to_xbar": {
+                "interface_ports": [
+                  "s00_couplers/M_AXI",
+                  "xbar/S00_AXI"
+                ]
+              },
+              "s01_couplers_to_xbar": {
+                "interface_ports": [
+                  "s01_couplers/M_AXI",
+                  "xbar/S01_AXI"
                 ]
               },
               "s02_couplers_to_xbar": {
@@ -1299,7 +1372,7 @@
           },
           "axi_interconnect_1": {
             "vlnv": "xilinx.com:ip:axi_interconnect:2.1",
-            "xci_path": "ip\\system_axi_interconnect_1_0\\system_axi_interconnect_1_0.xci",
+            "xci_path": "ip/system_axi_interconnect_1_0/system_axi_interconnect_1_0.xci",
             "inst_hier_path": "openwifi_ip/axi_interconnect_1",
             "xci_name": "system_axi_interconnect_1_0",
             "parameters": {
@@ -1313,38 +1386,47 @@
             "interface_ports": {
               "S00_AXI": {
                 "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "M00_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "M01_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "M02_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "M03_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "M04_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "M05_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "M06_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "M07_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               }
             },
@@ -1511,7 +1593,7 @@
               "xbar": {
                 "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
                 "xci_name": "system_xbar_1",
-                "xci_path": "ip\\system_xbar_1\\system_xbar_1.xci",
+                "xci_path": "ip/system_xbar_1/system_xbar_1.xci",
                 "inst_hier_path": "openwifi_ip/axi_interconnect_1/xbar",
                 "parameters": {
                   "NUM_MI": {
@@ -1526,6 +1608,7 @@
                 },
                 "interface_ports": {
                   "S00_AXI": {
+                    "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                     "mode": "Slave",
                     "bridges": [
                       "M00_AXI",
@@ -1544,10 +1627,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -1589,7 +1674,7 @@
                   "auto_pc": {
                     "vlnv": "xilinx.com:ip:axi_protocol_converter:2.1",
                     "xci_name": "system_auto_pc_1",
-                    "xci_path": "ip\\system_auto_pc_1\\system_auto_pc_1.xci",
+                    "xci_path": "ip/system_auto_pc_1/system_auto_pc_1.xci",
                     "inst_hier_path": "openwifi_ip/axi_interconnect_1/s00_couplers/auto_pc",
                     "parameters": {
                       "MI_PROTOCOL": {
@@ -1601,6 +1686,7 @@
                     },
                     "interface_ports": {
                       "S_AXI": {
+                        "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                         "mode": "Slave",
                         "bridges": [
                           "M_AXI"
@@ -1610,16 +1696,16 @@
                   }
                 },
                 "interface_nets": {
-                  "s00_couplers_to_auto_pc": {
-                    "interface_ports": [
-                      "S_AXI",
-                      "auto_pc/S_AXI"
-                    ]
-                  },
                   "auto_pc_to_s00_couplers": {
                     "interface_ports": [
                       "M_AXI",
                       "auto_pc/M_AXI"
+                    ]
+                  },
+                  "s00_couplers_to_auto_pc": {
+                    "interface_ports": [
+                      "S_AXI",
+                      "auto_pc/S_AXI"
                     ]
                   }
                 },
@@ -1642,10 +1728,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -1696,10 +1784,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -1750,10 +1840,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -1804,10 +1896,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -1858,10 +1952,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -1912,10 +2008,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -1966,10 +2064,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -2020,10 +2120,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -2084,18 +2186,6 @@
                   "m00_couplers/M_AXI"
                 ]
               },
-              "s00_couplers_to_xbar": {
-                "interface_ports": [
-                  "s00_couplers/M_AXI",
-                  "xbar/S00_AXI"
-                ]
-              },
-              "xbar_to_m00_couplers": {
-                "interface_ports": [
-                  "xbar/M00_AXI",
-                  "m00_couplers/S_AXI"
-                ]
-              },
               "m01_couplers_to_axi_interconnect_1": {
                 "interface_ports": [
                   "M01_AXI",
@@ -2108,16 +2198,10 @@
                   "m02_couplers/M_AXI"
                 ]
               },
-              "xbar_to_m01_couplers": {
+              "m03_couplers_to_axi_interconnect_1": {
                 "interface_ports": [
-                  "xbar/M01_AXI",
-                  "m01_couplers/S_AXI"
-                ]
-              },
-              "xbar_to_m03_couplers": {
-                "interface_ports": [
-                  "xbar/M03_AXI",
-                  "m03_couplers/S_AXI"
+                  "M03_AXI",
+                  "m03_couplers/M_AXI"
                 ]
               },
               "m04_couplers_to_axi_interconnect_1": {
@@ -2126,34 +2210,10 @@
                   "m04_couplers/M_AXI"
                 ]
               },
-              "xbar_to_m02_couplers": {
-                "interface_ports": [
-                  "xbar/M02_AXI",
-                  "m02_couplers/S_AXI"
-                ]
-              },
-              "m03_couplers_to_axi_interconnect_1": {
-                "interface_ports": [
-                  "M03_AXI",
-                  "m03_couplers/M_AXI"
-                ]
-              },
-              "xbar_to_m04_couplers": {
-                "interface_ports": [
-                  "xbar/M04_AXI",
-                  "m04_couplers/S_AXI"
-                ]
-              },
               "m05_couplers_to_axi_interconnect_1": {
                 "interface_ports": [
                   "M05_AXI",
                   "m05_couplers/M_AXI"
-                ]
-              },
-              "xbar_to_m05_couplers": {
-                "interface_ports": [
-                  "xbar/M05_AXI",
-                  "m05_couplers/S_AXI"
                 ]
               },
               "m06_couplers_to_axi_interconnect_1": {
@@ -2166,6 +2226,48 @@
                 "interface_ports": [
                   "M07_AXI",
                   "m07_couplers/M_AXI"
+                ]
+              },
+              "s00_couplers_to_xbar": {
+                "interface_ports": [
+                  "s00_couplers/M_AXI",
+                  "xbar/S00_AXI"
+                ]
+              },
+              "xbar_to_m00_couplers": {
+                "interface_ports": [
+                  "xbar/M00_AXI",
+                  "m00_couplers/S_AXI"
+                ]
+              },
+              "xbar_to_m01_couplers": {
+                "interface_ports": [
+                  "xbar/M01_AXI",
+                  "m01_couplers/S_AXI"
+                ]
+              },
+              "xbar_to_m02_couplers": {
+                "interface_ports": [
+                  "xbar/M02_AXI",
+                  "m02_couplers/S_AXI"
+                ]
+              },
+              "xbar_to_m03_couplers": {
+                "interface_ports": [
+                  "xbar/M03_AXI",
+                  "m03_couplers/S_AXI"
+                ]
+              },
+              "xbar_to_m04_couplers": {
+                "interface_ports": [
+                  "xbar/M04_AXI",
+                  "m04_couplers/S_AXI"
+                ]
+              },
+              "xbar_to_m05_couplers": {
+                "interface_ports": [
+                  "xbar/M05_AXI",
+                  "m05_couplers/S_AXI"
                 ]
               },
               "xbar_to_m06_couplers": {
@@ -2234,7 +2336,7 @@
           },
           "axi_interconnect_2": {
             "vlnv": "xilinx.com:ip:axi_interconnect:2.1",
-            "xci_path": "ip\\system_axi_interconnect_2_0\\system_axi_interconnect_2_0.xci",
+            "xci_path": "ip/system_axi_interconnect_2_0/system_axi_interconnect_2_0.xci",
             "inst_hier_path": "openwifi_ip/axi_interconnect_2",
             "xci_name": "system_axi_interconnect_2_0",
             "parameters": {
@@ -2251,18 +2353,22 @@
             "interface_ports": {
               "S00_AXI": {
                 "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "S01_AXI": {
                 "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "S02_AXI": {
                 "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "M00_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               }
             },
@@ -2349,7 +2455,7 @@
               "xbar": {
                 "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
                 "xci_name": "system_xbar_2",
-                "xci_path": "ip\\system_xbar_2\\system_xbar_2.xci",
+                "xci_path": "ip/system_xbar_2/system_xbar_2.xci",
                 "inst_hier_path": "openwifi_ip/axi_interconnect_2/xbar",
                 "parameters": {
                   "NUM_MI": {
@@ -2364,18 +2470,21 @@
                 },
                 "interface_ports": {
                   "S00_AXI": {
+                    "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                     "mode": "Slave",
                     "bridges": [
                       "M00_AXI"
                     ]
                   },
                   "S01_AXI": {
+                    "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                     "mode": "Slave",
                     "bridges": [
                       "M00_AXI"
                     ]
                   },
                   "S02_AXI": {
+                    "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                     "mode": "Slave",
                     "bridges": [
                       "M00_AXI"
@@ -2387,10 +2496,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -2441,10 +2552,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -2495,10 +2608,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -2540,7 +2655,7 @@
                   "auto_us": {
                     "vlnv": "xilinx.com:ip:axi_dwidth_converter:2.1",
                     "xci_name": "system_auto_us_1",
-                    "xci_path": "ip\\system_auto_us_1\\system_auto_us_1.xci",
+                    "xci_path": "ip/system_auto_us_1/system_auto_us_1.xci",
                     "inst_hier_path": "openwifi_ip/axi_interconnect_2/s02_couplers/auto_us",
                     "parameters": {
                       "MI_DATA_WIDTH": {
@@ -2552,6 +2667,7 @@
                     },
                     "interface_ports": {
                       "S_AXI": {
+                        "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                         "mode": "Slave",
                         "bridges": [
                           "M_AXI"
@@ -2561,16 +2677,16 @@
                   }
                 },
                 "interface_nets": {
-                  "s02_couplers_to_auto_us": {
-                    "interface_ports": [
-                      "S_AXI",
-                      "auto_us/S_AXI"
-                    ]
-                  },
                   "auto_us_to_s02_couplers": {
                     "interface_ports": [
                       "M_AXI",
                       "auto_us/M_AXI"
+                    ]
+                  },
+                  "s02_couplers_to_auto_us": {
+                    "interface_ports": [
+                      "S_AXI",
+                      "auto_us/S_AXI"
                     ]
                   }
                 },
@@ -2593,10 +2709,12 @@
                 "interface_ports": {
                   "M_AXI": {
                     "mode": "Master",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   },
                   "S_AXI": {
                     "mode": "Slave",
+                    "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                     "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
                   }
                 },
@@ -2638,7 +2756,7 @@
                   "auto_pc": {
                     "vlnv": "xilinx.com:ip:axi_protocol_converter:2.1",
                     "xci_name": "system_auto_pc_2",
-                    "xci_path": "ip\\system_auto_pc_2\\system_auto_pc_2.xci",
+                    "xci_path": "ip/system_auto_pc_2/system_auto_pc_2.xci",
                     "inst_hier_path": "openwifi_ip/axi_interconnect_2/m00_couplers/auto_pc",
                     "parameters": {
                       "MI_PROTOCOL": {
@@ -2650,6 +2768,7 @@
                     },
                     "interface_ports": {
                       "S_AXI": {
+                        "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                         "mode": "Slave",
                         "bridges": [
                           "M_AXI"
@@ -2659,16 +2778,16 @@
                   }
                 },
                 "interface_nets": {
-                  "m00_couplers_to_auto_pc": {
-                    "interface_ports": [
-                      "S_AXI",
-                      "auto_pc/S_AXI"
-                    ]
-                  },
                   "auto_pc_to_m00_couplers": {
                     "interface_ports": [
                       "M_AXI",
                       "auto_pc/M_AXI"
+                    ]
+                  },
+                  "m00_couplers_to_auto_pc": {
+                    "interface_ports": [
+                      "S_AXI",
+                      "auto_pc/S_AXI"
                     ]
                   }
                 },
@@ -2701,16 +2820,22 @@
                   "s01_couplers/S_AXI"
                 ]
               },
-              "s00_couplers_to_xbar": {
-                "interface_ports": [
-                  "s00_couplers/M_AXI",
-                  "xbar/S00_AXI"
-                ]
-              },
               "axi_interconnect_2_to_s02_couplers": {
                 "interface_ports": [
                   "S02_AXI",
                   "s02_couplers/S_AXI"
+                ]
+              },
+              "m00_couplers_to_axi_interconnect_2": {
+                "interface_ports": [
+                  "M00_AXI",
+                  "m00_couplers/M_AXI"
+                ]
+              },
+              "s00_couplers_to_xbar": {
+                "interface_ports": [
+                  "s00_couplers/M_AXI",
+                  "xbar/S00_AXI"
                 ]
               },
               "s01_couplers_to_xbar": {
@@ -2723,12 +2848,6 @@
                 "interface_ports": [
                   "s02_couplers/M_AXI",
                   "xbar/S02_AXI"
-                ]
-              },
-              "m00_couplers_to_axi_interconnect_2": {
-                "interface_ports": [
-                  "M00_AXI",
-                  "m00_couplers/M_AXI"
                 ]
               },
               "xbar_to_m00_couplers": {
@@ -2772,7 +2891,7 @@
           "sys_rstgen1": {
             "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
             "xci_name": "system_sys_rstgen1_0",
-            "xci_path": "ip\\system_sys_rstgen1_0\\system_sys_rstgen1_0.xci",
+            "xci_path": "ip/system_sys_rstgen1_0/system_sys_rstgen1_0.xci",
             "inst_hier_path": "openwifi_ip/sys_rstgen1",
             "parameters": {
               "C_EXT_RST_WIDTH": {
@@ -2783,13 +2902,13 @@
           "xlconcat_0": {
             "vlnv": "xilinx.com:ip:xlconcat:2.1",
             "xci_name": "system_xlconcat_0_0",
-            "xci_path": "ip\\system_xlconcat_0_0\\system_xlconcat_0_0.xci",
+            "xci_path": "ip/system_xlconcat_0_0/system_xlconcat_0_0.xci",
             "inst_hier_path": "openwifi_ip/xlconcat_0"
           },
           "xlslice_0": {
             "vlnv": "xilinx.com:ip:xlslice:1.0",
             "xci_name": "system_xlslice_0_0",
-            "xci_path": "ip\\system_xlslice_0_0\\system_xlslice_0_0.xci",
+            "xci_path": "ip/system_xlslice_0_0/system_xlslice_0_0.xci",
             "inst_hier_path": "openwifi_ip/xlslice_0",
             "parameters": {
               "DIN_FROM": {
@@ -2806,7 +2925,7 @@
           "xlslice_1": {
             "vlnv": "xilinx.com:ip:xlslice:1.0",
             "xci_name": "system_xlslice_1_0",
-            "xci_path": "ip\\system_xlslice_1_0\\system_xlslice_1_0.xci",
+            "xci_path": "ip/system_xlslice_1_0/system_xlslice_1_0.xci",
             "inst_hier_path": "openwifi_ip/xlslice_1",
             "parameters": {
               "DIN_FROM": {
@@ -2823,7 +2942,7 @@
           "xlconstant_0": {
             "vlnv": "xilinx.com:ip:xlconstant:1.1",
             "xci_name": "system_xlconstant_0_0",
-            "xci_path": "ip\\system_xlconstant_0_0\\system_xlconstant_0_0.xci",
+            "xci_path": "ip/system_xlconstant_0_0/system_xlconstant_0_0.xci",
             "inst_hier_path": "openwifi_ip/xlconstant_0",
             "parameters": {
               "CONST_VAL": {
@@ -2834,7 +2953,7 @@
           "xlslice_2": {
             "vlnv": "xilinx.com:ip:xlslice:1.0",
             "xci_name": "system_xlslice_2_0",
-            "xci_path": "ip\\system_xlslice_2_0\\system_xlslice_2_0.xci",
+            "xci_path": "ip/system_xlslice_2_0/system_xlslice_2_0.xci",
             "inst_hier_path": "openwifi_ip/xlslice_2",
             "parameters": {
               "DIN_FROM": {
@@ -2853,112 +2972,10 @@
           }
         },
         "interface_nets": {
-          "axi_interconnect_1_M04_AXI": {
-            "interface_ports": [
-              "axi_interconnect_1/M04_AXI",
-              "rx_intf_0/s00_axi"
-            ]
-          },
-          "openwifi_ip_M00_AXI1": {
-            "interface_ports": [
-              "M00_AXI1",
-              "axi_interconnect_0/M00_AXI"
-            ]
-          },
-          "axi_dma_0_M_AXI_MM2S": {
-            "interface_ports": [
-              "axi_dma_0/M_AXI_MM2S",
-              "axi_interconnect_0/S00_AXI"
-            ]
-          },
-          "axi_interconnect_1_M07_AXI": {
-            "interface_ports": [
-              "axi_interconnect_1/M07_AXI",
-              "side_ch_0/s00_axi"
-            ]
-          },
-          "axi_dma_1_M_AXI_S2MM": {
-            "interface_ports": [
-              "axi_dma_1/M_AXI_S2MM",
-              "axi_interconnect_2/S01_AXI"
-            ]
-          },
-          "axi_interconnect_1_M02_AXI": {
-            "interface_ports": [
-              "axi_interconnect_1/M02_AXI",
-              "openofdm_tx_0/s00_axi"
-            ]
-          },
-          "axi_dma_1_M_AXIS_MM2S": {
-            "interface_ports": [
-              "axi_dma_1/M_AXIS_MM2S",
-              "side_ch_0/s00_axis"
-            ]
-          },
           "S00_AXI_6": {
             "interface_ports": [
               "axi_dma_1/M_AXI_MM2S",
               "axi_interconnect_2/S00_AXI"
-            ]
-          },
-          "axi_interconnect_1_M06_AXI": {
-            "interface_ports": [
-              "axi_interconnect_1/M06_AXI",
-              "xpu_0/s00_axi"
-            ]
-          },
-          "axi_dma_0_M_AXI_SG": {
-            "interface_ports": [
-              "axi_dma_0/M_AXI_SG",
-              "axi_interconnect_0/S02_AXI"
-            ]
-          },
-          "axi_interconnect_1_M03_AXI": {
-            "interface_ports": [
-              "axi_dma_1/S_AXI_LITE",
-              "axi_interconnect_1/M03_AXI"
-            ]
-          },
-          "openwifi_ip_M00_AXI": {
-            "interface_ports": [
-              "M00_AXI",
-              "axi_interconnect_2/M00_AXI"
-            ]
-          },
-          "axi_dma_1_M_AXI_SG": {
-            "interface_ports": [
-              "axi_dma_1/M_AXI_SG",
-              "axi_interconnect_2/S02_AXI"
-            ]
-          },
-          "axi_interconnect_1_M00_AXI": {
-            "interface_ports": [
-              "axi_dma_0/S_AXI_LITE",
-              "axi_interconnect_1/M00_AXI"
-            ]
-          },
-          "rx_intf_0_m00_axis": {
-            "interface_ports": [
-              "axi_dma_1/S_AXIS_S2MM",
-              "rx_intf_0/m00_axis"
-            ]
-          },
-          "axi_interconnect_1_M05_AXI": {
-            "interface_ports": [
-              "axi_interconnect_1/M05_AXI",
-              "openofdm_rx_0/s00_axi"
-            ]
-          },
-          "sys_ps7_M_AXI_GP1": {
-            "interface_ports": [
-              "S00_AXI",
-              "axi_interconnect_1/S00_AXI"
-            ]
-          },
-          "axi_interconnect_1_M01_AXI": {
-            "interface_ports": [
-              "axi_interconnect_1/M01_AXI",
-              "tx_intf_0/s00_axi"
             ]
           },
           "S01_AXI_1": {
@@ -2973,10 +2990,112 @@
               "tx_intf_0/s00_axis"
             ]
           },
+          "axi_dma_0_M_AXI_MM2S": {
+            "interface_ports": [
+              "axi_dma_0/M_AXI_MM2S",
+              "axi_interconnect_0/S00_AXI"
+            ]
+          },
+          "axi_dma_0_M_AXI_SG": {
+            "interface_ports": [
+              "axi_dma_0/M_AXI_SG",
+              "axi_interconnect_0/S02_AXI"
+            ]
+          },
+          "axi_dma_1_M_AXIS_MM2S": {
+            "interface_ports": [
+              "axi_dma_1/M_AXIS_MM2S",
+              "side_ch_0/s00_axis"
+            ]
+          },
+          "axi_dma_1_M_AXI_S2MM": {
+            "interface_ports": [
+              "axi_dma_1/M_AXI_S2MM",
+              "axi_interconnect_2/S01_AXI"
+            ]
+          },
+          "axi_dma_1_M_AXI_SG": {
+            "interface_ports": [
+              "axi_dma_1/M_AXI_SG",
+              "axi_interconnect_2/S02_AXI"
+            ]
+          },
+          "axi_interconnect_1_M00_AXI": {
+            "interface_ports": [
+              "axi_dma_0/S_AXI_LITE",
+              "axi_interconnect_1/M00_AXI"
+            ]
+          },
+          "axi_interconnect_1_M01_AXI": {
+            "interface_ports": [
+              "axi_interconnect_1/M01_AXI",
+              "tx_intf_0/s00_axi"
+            ]
+          },
+          "axi_interconnect_1_M02_AXI": {
+            "interface_ports": [
+              "axi_interconnect_1/M02_AXI",
+              "openofdm_tx_0/s00_axi"
+            ]
+          },
+          "axi_interconnect_1_M03_AXI": {
+            "interface_ports": [
+              "axi_dma_1/S_AXI_LITE",
+              "axi_interconnect_1/M03_AXI"
+            ]
+          },
+          "axi_interconnect_1_M04_AXI": {
+            "interface_ports": [
+              "axi_interconnect_1/M04_AXI",
+              "rx_intf_0/s00_axi"
+            ]
+          },
+          "axi_interconnect_1_M05_AXI": {
+            "interface_ports": [
+              "axi_interconnect_1/M05_AXI",
+              "openofdm_rx_0/s00_axi"
+            ]
+          },
+          "axi_interconnect_1_M06_AXI": {
+            "interface_ports": [
+              "axi_interconnect_1/M06_AXI",
+              "xpu_0/s00_axi"
+            ]
+          },
+          "axi_interconnect_1_M07_AXI": {
+            "interface_ports": [
+              "axi_interconnect_1/M07_AXI",
+              "side_ch_0/s00_axi"
+            ]
+          },
+          "openwifi_ip_M00_AXI": {
+            "interface_ports": [
+              "M00_AXI",
+              "axi_interconnect_2/M00_AXI"
+            ]
+          },
+          "openwifi_ip_M00_AXI1": {
+            "interface_ports": [
+              "M00_AXI1",
+              "axi_interconnect_0/M00_AXI"
+            ]
+          },
+          "rx_intf_0_m00_axis": {
+            "interface_ports": [
+              "axi_dma_1/S_AXIS_S2MM",
+              "rx_intf_0/m00_axis"
+            ]
+          },
           "side_ch_0_m00_axis": {
             "interface_ports": [
               "side_ch_0/m00_axis",
               "axi_dma_0/S_AXIS_S2MM"
+            ]
+          },
+          "sys_ps7_M_AXI_GP1": {
+            "interface_ports": [
+              "S00_AXI",
+              "axi_interconnect_1/S00_AXI"
             ]
           }
         },
@@ -3855,7 +3974,7 @@
       "GND_1": {
         "vlnv": "xilinx.com:ip:xlconstant:1.1",
         "xci_name": "system_GND_1_0",
-        "xci_path": "ip\\system_GND_1_0\\system_GND_1_0.xci",
+        "xci_path": "ip/system_GND_1_0/system_GND_1_0.xci",
         "inst_hier_path": "GND_1",
         "parameters": {
           "CONST_VAL": {
@@ -3868,7 +3987,7 @@
       },
       "axi_cpu_interconnect": {
         "vlnv": "xilinx.com:ip:axi_interconnect:2.1",
-        "xci_path": "ip\\system_axi_cpu_interconnect_0\\system_axi_cpu_interconnect_0.xci",
+        "xci_path": "ip/system_axi_cpu_interconnect_0/system_axi_cpu_interconnect_0.xci",
         "inst_hier_path": "axi_cpu_interconnect",
         "xci_name": "system_axi_cpu_interconnect_0",
         "parameters": {
@@ -3879,14 +3998,17 @@
         "interface_ports": {
           "S00_AXI": {
             "mode": "Slave",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           },
           "M00_AXI": {
             "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           },
           "M01_AXI": {
             "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           }
         },
@@ -3957,7 +4079,7 @@
           "xbar": {
             "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
             "xci_name": "system_xbar_3",
-            "xci_path": "ip\\system_xbar_3\\system_xbar_3.xci",
+            "xci_path": "ip/system_xbar_3/system_xbar_3.xci",
             "inst_hier_path": "axi_cpu_interconnect/xbar",
             "parameters": {
               "NUM_MI": {
@@ -3972,6 +4094,7 @@
             },
             "interface_ports": {
               "S00_AXI": {
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M00_AXI",
@@ -3984,10 +4107,12 @@
             "interface_ports": {
               "M_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "S_AXI": {
                 "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               }
             },
@@ -4029,7 +4154,7 @@
               "auto_pc": {
                 "vlnv": "xilinx.com:ip:axi_protocol_converter:2.1",
                 "xci_name": "system_auto_pc_3",
-                "xci_path": "ip\\system_auto_pc_3\\system_auto_pc_3.xci",
+                "xci_path": "ip/system_auto_pc_3/system_auto_pc_3.xci",
                 "inst_hier_path": "axi_cpu_interconnect/s00_couplers/auto_pc",
                 "parameters": {
                   "MI_PROTOCOL": {
@@ -4041,6 +4166,7 @@
                 },
                 "interface_ports": {
                   "S_AXI": {
+                    "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                     "mode": "Slave",
                     "bridges": [
                       "M_AXI"
@@ -4050,16 +4176,16 @@
               }
             },
             "interface_nets": {
-              "s00_couplers_to_auto_pc": {
-                "interface_ports": [
-                  "S_AXI",
-                  "auto_pc/S_AXI"
-                ]
-              },
               "auto_pc_to_s00_couplers": {
                 "interface_ports": [
                   "M_AXI",
                   "auto_pc/M_AXI"
+                ]
+              },
+              "s00_couplers_to_auto_pc": {
+                "interface_ports": [
+                  "S_AXI",
+                  "auto_pc/S_AXI"
                 ]
               }
             },
@@ -4082,10 +4208,12 @@
             "interface_ports": {
               "M_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "S_AXI": {
                 "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               }
             },
@@ -4136,10 +4264,12 @@
             "interface_ports": {
               "M_AXI": {
                 "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               },
               "S_AXI": {
                 "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
               }
             },
@@ -4194,12 +4324,6 @@
               "s00_couplers/S_AXI"
             ]
           },
-          "s00_couplers_to_xbar": {
-            "interface_ports": [
-              "s00_couplers/M_AXI",
-              "xbar/S00_AXI"
-            ]
-          },
           "m00_couplers_to_axi_cpu_interconnect": {
             "interface_ports": [
               "M00_AXI",
@@ -4210,6 +4334,12 @@
             "interface_ports": [
               "M01_AXI",
               "m01_couplers/M_AXI"
+            ]
+          },
+          "s00_couplers_to_xbar": {
+            "interface_ports": [
+              "s00_couplers/M_AXI",
+              "xbar/S00_AXI"
             ]
           },
           "xbar_to_m00_couplers": {
@@ -4255,7 +4385,7 @@
       "axi_iic_main": {
         "vlnv": "xilinx.com:ip:axi_iic:2.1",
         "xci_name": "system_axi_iic_main_0",
-        "xci_path": "ip\\system_axi_iic_main_0\\system_axi_iic_main_0.xci",
+        "xci_path": "ip/system_axi_iic_main_0/system_axi_iic_main_0.xci",
         "inst_hier_path": "axi_iic_main",
         "parameters": {
           "IIC_BOARD_INTERFACE": {
@@ -4269,7 +4399,7 @@
       "clk_wiz_0": {
         "vlnv": "xilinx.com:ip:clk_wiz:6.0",
         "xci_name": "system_clk_wiz_0_0",
-        "xci_path": "ip\\system_clk_wiz_0_0\\system_clk_wiz_0_0.xci",
+        "xci_path": "ip/system_clk_wiz_0_0/system_clk_wiz_0_0.xci",
         "inst_hier_path": "clk_wiz_0",
         "parameters": {
           "CLKIN1_JITTER_PS": {
@@ -4340,7 +4470,7 @@
       "sys_concat_intc": {
         "vlnv": "xilinx.com:ip:xlconcat:2.1",
         "xci_name": "system_sys_concat_intc_0",
-        "xci_path": "ip\\system_sys_concat_intc_0\\system_sys_concat_intc_0.xci",
+        "xci_path": "ip/system_sys_concat_intc_0/system_sys_concat_intc_0.xci",
         "inst_hier_path": "sys_concat_intc",
         "parameters": {
           "NUM_PORTS": {
@@ -4354,7 +4484,7 @@
       "sys_ps7": {
         "vlnv": "xilinx.com:ip:processing_system7:5.5",
         "xci_name": "system_sys_ps7_0",
-        "xci_path": "ip\\system_sys_ps7_0\\system_sys_ps7_0.xci",
+        "xci_path": "ip/system_sys_ps7_0/system_sys_ps7_0.xci",
         "inst_hier_path": "sys_ps7",
         "parameters": {
           "PCW_ACT_APU_PERIPHERAL_FREQMHZ": {
@@ -5372,10 +5502,10 @@
             "value": "54"
           },
           "PCW_MIO_TREE_PERIPHERALS": {
-            "value": "SD 0#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#USB Reset#Quad SPI Flash#GPIO#GPIO#ENET Reset#GPIO#I2C Reset#GPIO#SD 0#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#CAN 0#CAN 0#UART 1#UART 1#I2C 0#I2C 0#GPIO#GPIO"
+            "value": "GPIO#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#Quad SPI Flash#USB Reset#UART 1#UART 1#GPIO#ENET Reset#GPIO#I2C Reset#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#USB 0#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#CAN 0#CAN 0#GPIO#GPIO#I2C 0#I2C 0#GPIO#GPIO"
           },
           "PCW_MIO_TREE_SIGNALS": {
-            "value": "cd#qspi0_ss_b#qspi0_io[0]#qspi0_io[1]#qspi0_io[2]#qspi0_io[3]/HOLD_B#qspi0_sclk#reset#qspi_fbclk#gpio[9]#gpio[10]#reset#gpio[12]#reset#gpio[14]#wp#gpio[16]#gpio[17]#gpio[18]#gpio[19]#gpio[20]#gpio[21]#gpio[22]#gpio[23]#gpio[24]#gpio[25]#gpio[26]#gpio[27]#data[4]#dir#stp#nxt#data[0]#data[1]#data[2]#data[3]#clk#data[5]#data[6]#data[7]#clk#cmd#data[0]#data[1]#data[2]#data[3]#rx#tx#tx#rx#scl#sda#gpio[52]#gpio[53]"
+            "value": "gpio[0]#qspi0_ss_b#qspi0_io[0]#qspi0_io[1]#qspi0_io[2]#qspi0_io[3]/HOLD_B#qspi0_sclk#reset#tx#rx#gpio[10]#reset#gpio[12]#reset#gpio[14]#gpio[15]#gpio[16]#gpio[17]#gpio[18]#gpio[19]#gpio[20]#gpio[21]#gpio[22]#gpio[23]#gpio[24]#gpio[25]#gpio[26]#gpio[27]#data[4]#dir#stp#nxt#data[0]#data[1]#data[2]#data[3]#clk#data[5]#data[6]#data[7]#clk#cmd#data[0]#data[1]#data[2]#data[3]#rx#tx#gpio[48]#gpio[49]#scl#sda#gpio[52]#gpio[53]"
           },
           "PCW_M_AXI_GP0_ENABLE_STATIC_REMAP": {
             "value": "0"
@@ -5618,10 +5748,7 @@
             "value": "PRODUCTION"
           },
           "PCW_QSPI_GRP_FBCLK_ENABLE": {
-            "value": "1"
-          },
-          "PCW_QSPI_GRP_FBCLK_IO": {
-            "value": "MIO 8"
+            "value": "0"
           },
           "PCW_QSPI_GRP_IO1_ENABLE": {
             "value": "0"
@@ -5651,19 +5778,13 @@
             "value": "MIO 1 .. 6"
           },
           "PCW_SD0_GRP_CD_ENABLE": {
-            "value": "1"
-          },
-          "PCW_SD0_GRP_CD_IO": {
-            "value": "MIO 0"
+            "value": "0"
           },
           "PCW_SD0_GRP_POW_ENABLE": {
             "value": "0"
           },
           "PCW_SD0_GRP_WP_ENABLE": {
-            "value": "1"
-          },
-          "PCW_SD0_GRP_WP_IO": {
-            "value": "MIO 15"
+            "value": "0"
           },
           "PCW_SD0_PERIPHERAL_ENABLE": {
             "value": "1"
@@ -5846,7 +5967,7 @@
             "value": "1"
           },
           "PCW_UART1_UART1_IO": {
-            "value": "MIO 48 .. 49"
+            "value": "MIO 8 .. 9"
           },
           "PCW_UART_PERIPHERAL_CLKSRC": {
             "value": "IO PLL"
@@ -6161,6 +6282,38 @@
             "value": "0"
           }
         },
+        "interface_ports": {
+          "M_AXI_GP0": {
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Master",
+            "address_space_ref": "Data",
+            "base_address": {
+              "minimum": "0x40000000",
+              "maximum": "0x7FFFFFFF",
+              "width": "32"
+            }
+          },
+          "M_AXI_GP1": {
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Master",
+            "address_space_ref": "Data",
+            "base_address": {
+              "minimum": "0x80000000",
+              "maximum": "0xBFFFFFFF",
+              "width": "32"
+            }
+          },
+          "S_AXI_ACP": {
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Slave",
+            "memory_map_ref": "S_AXI_ACP"
+          },
+          "S_AXI_HP3": {
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Slave",
+            "memory_map_ref": "S_AXI_HP3"
+          }
+        },
         "addressing": {
           "address_spaces": {
             "Data": {
@@ -6170,7 +6323,7 @@
                 "name": "Data",
                 "description": "Address Space Segments",
                 "address_blocks": {
-                  "address_block": {
+                  "segment1": {
                     "name": "segment1",
                     "display_name": "segment1",
                     "base_address": "0x00000000",
@@ -6178,7 +6331,7 @@
                     "width": "18",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "segment2": {
                     "name": "segment2",
                     "display_name": "segment2",
                     "base_address": "0x00040000",
@@ -6186,7 +6339,7 @@
                     "width": "19",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "segment3": {
                     "name": "segment3",
                     "display_name": "segment3",
                     "base_address": "0x00080000",
@@ -6194,7 +6347,7 @@
                     "width": "20",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "segment4": {
                     "name": "segment4",
                     "display_name": "segment4",
                     "base_address": "0x00100000",
@@ -6202,7 +6355,7 @@
                     "width": "30",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "M_AXI_GP0": {
                     "name": "M_AXI_GP0",
                     "display_name": "M_AXI_GP0",
                     "base_address": "0x40000000",
@@ -6210,7 +6363,7 @@
                     "width": "31",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "M_AXI_GP1": {
                     "name": "M_AXI_GP1",
                     "display_name": "M_AXI_GP1",
                     "base_address": "0x80000000",
@@ -6218,7 +6371,7 @@
                     "width": "32",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "IO_Peripheral_Registers": {
                     "name": "IO_Peripheral_Registers",
                     "display_name": "IO Peripheral Registers",
                     "base_address": "0xE0000000",
@@ -6226,7 +6379,7 @@
                     "width": "32",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "SMC_Memories": {
                     "name": "SMC_Memories",
                     "display_name": "SMC Memories",
                     "base_address": "0xE1000000",
@@ -6234,7 +6387,7 @@
                     "width": "32",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "SLCR_Registers": {
                     "name": "SLCR_Registers",
                     "display_name": "SLCR Registers",
                     "base_address": "0xF8000000",
@@ -6242,7 +6395,7 @@
                     "width": "32",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "PS_System_Registers": {
                     "name": "PS_System_Registers",
                     "display_name": "PS System Registers",
                     "base_address": "0xF8001000",
@@ -6250,7 +6403,7 @@
                     "width": "32",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "CPU_Private_Registers": {
                     "name": "CPU_Private_Registers",
                     "display_name": "CPU Private Registers",
                     "base_address": "0xF8900000",
@@ -6258,7 +6411,7 @@
                     "width": "32",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "segment5": {
                     "name": "segment5",
                     "display_name": "segment5",
                     "base_address": "0xFC000000",
@@ -6266,7 +6419,7 @@
                     "width": "32",
                     "usage": "register"
                   },
-                  "address_block": {
+                  "segment6": {
                     "name": "segment6",
                     "display_name": "segment6",
                     "base_address": "0xFFFC0000",
@@ -6278,40 +6431,12 @@
               }
             }
           }
-        },
-        "interface_ports": {
-          "M_AXI_GP0": {
-            "mode": "Master",
-            "address_space_ref": "Data",
-            "base_address": {
-              "minimum": "0x40000000",
-              "maximum": "0x7FFFFFFF",
-              "width": "32"
-            }
-          },
-          "M_AXI_GP1": {
-            "mode": "Master",
-            "address_space_ref": "Data",
-            "base_address": {
-              "minimum": "0x80000000",
-              "maximum": "0xBFFFFFFF",
-              "width": "32"
-            }
-          },
-          "S_AXI_ACP": {
-            "mode": "Slave",
-            "memory_map_ref": "S_AXI_ACP"
-          },
-          "S_AXI_HP3": {
-            "mode": "Slave",
-            "memory_map_ref": "S_AXI_HP3"
-          }
         }
       },
       "sys_rstgen": {
         "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
         "xci_name": "system_sys_rstgen_0",
-        "xci_path": "ip\\system_sys_rstgen_0\\system_sys_rstgen_0.xci",
+        "xci_path": "ip/system_sys_rstgen_0/system_sys_rstgen_0.xci",
         "inst_hier_path": "sys_rstgen",
         "parameters": {
           "C_EXT_RST_WIDTH": {
@@ -6322,13 +6447,13 @@
       "util_ad9361_divclk_reset": {
         "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
         "xci_name": "system_util_ad9361_divclk_reset_0",
-        "xci_path": "ip\\system_util_ad9361_divclk_reset_0\\system_util_ad9361_divclk_reset_0.xci",
+        "xci_path": "ip/system_util_ad9361_divclk_reset_0/system_util_ad9361_divclk_reset_0.xci",
         "inst_hier_path": "util_ad9361_divclk_reset"
       },
       "util_ad9361_divclk_sel_concat": {
         "vlnv": "xilinx.com:ip:xlconcat:2.1",
         "xci_name": "system_util_ad9361_divclk_sel_concat_0",
-        "xci_path": "ip\\system_util_ad9361_divclk_sel_concat_0\\system_util_ad9361_divclk_sel_concat_0.xci",
+        "xci_path": "ip/system_util_ad9361_divclk_sel_concat_0/system_util_ad9361_divclk_sel_concat_0.xci",
         "inst_hier_path": "util_ad9361_divclk_sel_concat",
         "parameters": {
           "NUM_PORTS": {
@@ -6339,7 +6464,7 @@
       "sys_rgmii": {
         "vlnv": "xilinx.com:ip:gmii_to_rgmii:4.1",
         "xci_name": "system_sys_rgmii_0",
-        "xci_path": "ip\\system_sys_rgmii_0\\system_sys_rgmii_0.xci",
+        "xci_path": "ip/system_sys_rgmii_0/system_sys_rgmii_0.xci",
         "inst_hier_path": "sys_rgmii",
         "parameters": {
           "SupportLevel": {
@@ -6349,28 +6474,10 @@
       }
     },
     "interface_nets": {
-      "sys_ps7_DDR": {
+      "S00_AXI_1": {
         "interface_ports": [
-          "ddr",
-          "sys_ps7/DDR"
-        ]
-      },
-      "openwifi_ip_M00_AXI1": {
-        "interface_ports": [
-          "openwifi_ip/M00_AXI1",
-          "sys_ps7/S_AXI_HP3"
-        ]
-      },
-      "axi_iic_main_IIC": {
-        "interface_ports": [
-          "iic_main",
-          "axi_iic_main/IIC"
-        ]
-      },
-      "sys_ps7_MDIO_ETHERNET_0": {
-        "interface_ports": [
-          "sys_ps7/MDIO_ETHERNET_0",
-          "sys_rgmii/MDIO_GEM"
+          "axi_cpu_interconnect/S00_AXI",
+          "sys_ps7/M_AXI_GP0"
         ]
       },
       "S00_AXI_2": {
@@ -6379,10 +6486,22 @@
           "sys_ps7/M_AXI_GP1"
         ]
       },
+      "axi_cpu_interconnect_M00_AXI": {
+        "interface_ports": [
+          "axi_cpu_interconnect/M00_AXI",
+          "axi_iic_main/S_AXI"
+        ]
+      },
       "axi_cpu_interconnect_M01_AXI": {
         "interface_ports": [
           "axi_ad9361/s_axi",
           "axi_cpu_interconnect/M01_AXI"
+        ]
+      },
+      "axi_iic_main_IIC": {
+        "interface_ports": [
+          "iic_main",
+          "axi_iic_main/IIC"
         ]
       },
       "openwifi_ip_M00_AXI": {
@@ -6391,28 +6510,16 @@
           "openwifi_ip/M00_AXI"
         ]
       },
-      "S00_AXI_1": {
+      "openwifi_ip_M00_AXI1": {
         "interface_ports": [
-          "axi_cpu_interconnect/S00_AXI",
-          "sys_ps7/M_AXI_GP0"
+          "openwifi_ip/M00_AXI1",
+          "sys_ps7/S_AXI_HP3"
         ]
       },
-      "sys_rgmii_MDIO_PHY": {
+      "sys_ps7_DDR": {
         "interface_ports": [
-          "MDIO_PHY",
-          "sys_rgmii/MDIO_PHY"
-        ]
-      },
-      "sys_rgmii_RGMII": {
-        "interface_ports": [
-          "RGMII",
-          "sys_rgmii/RGMII"
-        ]
-      },
-      "axi_cpu_interconnect_M00_AXI": {
-        "interface_ports": [
-          "axi_cpu_interconnect/M00_AXI",
-          "axi_iic_main/S_AXI"
+          "ddr",
+          "sys_ps7/DDR"
         ]
       },
       "sys_ps7_FIXED_IO": {
@@ -6425,6 +6532,24 @@
         "interface_ports": [
           "sys_ps7/GMII_ETHERNET_0",
           "sys_rgmii/GMII"
+        ]
+      },
+      "sys_ps7_MDIO_ETHERNET_0": {
+        "interface_ports": [
+          "sys_ps7/MDIO_ETHERNET_0",
+          "sys_rgmii/MDIO_GEM"
+        ]
+      },
+      "sys_rgmii_MDIO_PHY": {
+        "interface_ports": [
+          "MDIO_PHY",
+          "sys_rgmii/MDIO_PHY"
+        ]
+      },
+      "sys_rgmii_RGMII": {
+        "interface_ports": [
+          "RGMII",
+          "sys_rgmii/RGMII"
         ]
       }
     },
