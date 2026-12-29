@@ -46,13 +46,6 @@ module system_wrapper
     gpio_o,
     gpio_status,
     gpio_t,
-    hdmi_data,
-    hdmi_data_e,
-    hdmi_hsync,
-    hdmi_out_clk,
-    hdmi_vsync,
-    iic_main_scl_io,
-    iic_main_sda_io,
     rx_clk_in_n,
     rx_clk_in_p,
     rx_data_in_n,
@@ -69,15 +62,6 @@ module system_wrapper
     spi0_sdi_i,
     spi0_sdo_i,
     spi0_sdo_o,
-    spi1_clk_i,
-    spi1_clk_o,
-    spi1_csn_0_o,
-    spi1_csn_1_o,
-    spi1_csn_2_o,
-    spi1_csn_i,
-    spi1_sdi_i,
-    spi1_sdo_i,
-    spi1_sdo_o,
     tdd_sync_i,
     tdd_sync_o,
     tdd_sync_t,
@@ -124,13 +108,6 @@ module system_wrapper
   output [63:0]gpio_o;
   input [7:0] gpio_status;
   output [63:0]gpio_t;
-  output [15:0]hdmi_data;
-  output hdmi_data_e;
-  output hdmi_hsync;
-  output hdmi_out_clk;
-  output hdmi_vsync;
-  inout iic_main_scl_io;
-  inout iic_main_sda_io;
   input rx_clk_in_n;
   input rx_clk_in_p;
   input [5:0]rx_data_in_n;
@@ -147,15 +124,6 @@ module system_wrapper
   input spi0_sdi_i;
   input spi0_sdo_i;
   output spi0_sdo_o;
-  input spi1_clk_i;
-  output spi1_clk_o;
-  output spi1_csn_0_o;
-  output spi1_csn_1_o;
-  output spi1_csn_2_o;
-  input spi1_csn_i;
-  input spi1_sdi_i;
-  input spi1_sdo_i;
-  output spi1_sdo_o;
   input tdd_sync_i;
   output tdd_sync_o;
   output tdd_sync_t;
@@ -205,19 +173,6 @@ module system_wrapper
   wire [63:0]gpio_i;
   wire [63:0]gpio_o;
   wire [63:0]gpio_t;
-  wire [15:0]hdmi_data;
-  wire hdmi_data_e;
-  wire hdmi_hsync;
-  wire hdmi_out_clk;
-  wire hdmi_vsync;
-  wire iic_main_scl_i;
-  wire iic_main_scl_io;
-  wire iic_main_scl_o;
-  wire iic_main_scl_t;
-  wire iic_main_sda_i;
-  wire iic_main_sda_io;
-  wire iic_main_sda_o;
-  wire iic_main_sda_t;
   wire rx_clk_in_n;
   wire rx_clk_in_p;
   wire [5:0]rx_data_in_n;
@@ -234,15 +189,6 @@ module system_wrapper
   wire spi0_sdi_i;
   wire spi0_sdo_i;
   wire spi0_sdo_o;
-  wire spi1_clk_i;
-  wire spi1_clk_o;
-  wire spi1_csn_0_o;
-  wire spi1_csn_1_o;
-  wire spi1_csn_2_o;
-  wire spi1_csn_i;
-  wire spi1_sdi_i;
-  wire spi1_sdo_i;
-  wire spi1_sdo_o;
   wire tdd_sync_i;
   wire tdd_sync_o;
   wire tdd_sync_t;
@@ -261,16 +207,6 @@ module system_wrapper
         .IO(MDIO_PHY_mdio_io),
         .O(MDIO_PHY_mdio_i),
         .T(MDIO_PHY_mdio_t));
-  IOBUF iic_main_scl_iobuf
-       (.I(iic_main_scl_o),
-        .IO(iic_main_scl_io),
-        .O(iic_main_scl_i),
-        .T(iic_main_scl_t));
-  IOBUF iic_main_sda_iobuf
-       (.I(iic_main_sda_o),
-        .IO(iic_main_sda_io),
-        .O(iic_main_sda_i),
-        .T(iic_main_sda_t));
   system system_i
        (.MDIO_PHY_mdc(MDIO_PHY_mdc),
         .MDIO_PHY_mdio_i(MDIO_PHY_mdio_i),
@@ -308,24 +244,12 @@ module system_wrapper
         .gpio_o(gpio_o),
         .gpio_status(gpio_status),
         .gpio_t(gpio_t),
-        .hdmi_data(hdmi_data),
-        .hdmi_data_e(hdmi_data_e),
-        .hdmi_hsync(hdmi_hsync),
-        .hdmi_out_clk(hdmi_out_clk),
-        .hdmi_vsync(hdmi_vsync),
-        .iic_main_scl_i(iic_main_scl_i),
-        .iic_main_scl_o(iic_main_scl_o),
-        .iic_main_scl_t(iic_main_scl_t),
-        .iic_main_sda_i(iic_main_sda_i),
-        .iic_main_sda_o(iic_main_sda_o),
-        .iic_main_sda_t(iic_main_sda_t),
         .rx_clk_in_n(rx_clk_in_n),
         .rx_clk_in_p(rx_clk_in_p),
         .rx_data_in_n(rx_data_in_n),
         .rx_data_in_p(rx_data_in_p),
         .rx_frame_in_n(rx_frame_in_n),
         .rx_frame_in_p(rx_frame_in_p),
-        .spdif(spdif),
         .spi0_clk_i(spi0_clk_i),
         .spi0_clk_o(spi0_clk_o),
         .spi0_csn_0_o(spi0_csn_0_o),
@@ -335,15 +259,6 @@ module system_wrapper
         .spi0_sdi_i(spi0_sdi_i),
         .spi0_sdo_i(spi0_sdo_i),
         .spi0_sdo_o(spi0_sdo_o),
-        .spi1_clk_i(spi1_clk_i),
-        .spi1_clk_o(spi1_clk_o),
-        .spi1_csn_0_o(spi1_csn_0_o),
-        .spi1_csn_1_o(spi1_csn_1_o),
-        .spi1_csn_2_o(spi1_csn_2_o),
-        .spi1_csn_i(spi1_csn_i),
-        .spi1_sdi_i(spi1_sdi_i),
-        .spi1_sdo_i(spi1_sdo_i),
-        .spi1_sdo_o(spi1_sdo_o),
         .tdd_sync_i(tdd_sync_i),
         .tdd_sync_o(tdd_sync_o),
         .tdd_sync_t(tdd_sync_t),
