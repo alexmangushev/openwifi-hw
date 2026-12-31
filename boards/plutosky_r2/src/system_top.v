@@ -65,20 +65,20 @@ module system_top (
   input i_clk
 );
 
-  wire [63:0] gpio_i;
-  wire [63:0] gpio_o;
-  wire [63:0] gpio_t;
+  wire [8:0] gpio_0_i;
+  wire [8:0] gpio_0_o;
+  wire [8:0] gpio_0_t;
 
   // GPIO[46:40] are the AD9361 control lines on the PlutoSky R2 schematic.
   ad_iobuf #(.DATA_WIDTH(7)) i_ad9361_gpio (
-    .dio_t(gpio_t[46:40]),
-    .dio_i(gpio_o[46:40]),
-    .dio_o(gpio_i[46:40]),
+    .dio_t(gpio_0_t[6:0]),
+    .dio_i(gpio_0_o[6:0]),
+    .dio_o(gpio_0_i[6:0]),
     .dio_p({gpio_resetb, gpio_sync, gpio_en_agc, gpio_ctl})
   );
-
-  assign gpio_i[63:47] = gpio_o[63:47];
-  assign gpio_i[39:0] = gpio_o[39:0];
+  
+  
+  assign gpio_0_i[8:7] = gpio_0_o[8:7];
 
   system_wrapper i_system_wrapper (
     .MDIO_PHY_mdc(MDIO_PHY_mdc),
@@ -111,10 +111,10 @@ module system_top (
     .fixed_io_ps_clk(fixed_io_ps_clk),
     .fixed_io_ps_porb(fixed_io_ps_porb),
     .fixed_io_ps_srstb(fixed_io_ps_srstb),
-    .gpio_i(gpio_i),
-    .gpio_o(gpio_o),
     .gpio_status(gpio_status),
-    .gpio_t(gpio_t),
+    .GPIO_0_tri_i(gpio_0_i),
+    .GPIO_0_tri_o(gpio_0_o),
+    .GPIO_0_tri_t(gpio_0_t),
     .rx_clk_in_n(rx_clk_in_n),
     .rx_clk_in_p(rx_clk_in_p),
     .rx_data_in_n(rx_data_in_n),
@@ -124,8 +124,6 @@ module system_top (
     .spi0_clk_i(1'b0),
     .spi0_clk_o(spi_clk),
     .spi0_csn_0_o(spi_csn),
-    .spi0_csn_1_o(),
-    .spi0_csn_2_o(),
     .spi0_csn_i(1'b1),
     .spi0_sdi_i(spi_miso),
     .spi0_sdo_i(1'b0),
@@ -140,8 +138,8 @@ module system_top (
     .tx_frame_out_n(tx_frame_out_n),
     .tx_frame_out_p(tx_frame_out_p),
     .txnrx(txnrx),
-    .up_enable(gpio_o[47]),
-    .up_txnrx(gpio_o[48])
+    .up_enable(gpio_0_o[7]),
+    .up_txnrx(gpio_0_o[8])
   );
 
   reg [2:0] cnt;

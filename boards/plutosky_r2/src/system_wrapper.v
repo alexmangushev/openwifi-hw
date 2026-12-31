@@ -42,10 +42,10 @@ module system_wrapper
     fixed_io_ps_clk,
     fixed_io_ps_porb,
     fixed_io_ps_srstb,
-    gpio_i,
-    gpio_o,
     gpio_status,
-    gpio_t,
+    GPIO_0_tri_i,
+    GPIO_0_tri_o,
+    GPIO_0_tri_t,
     rx_clk_in_n,
     rx_clk_in_p,
     rx_data_in_n,
@@ -56,8 +56,6 @@ module system_wrapper
     spi0_clk_i,
     spi0_clk_o,
     spi0_csn_0_o,
-    spi0_csn_1_o,
-    spi0_csn_2_o,
     spi0_csn_i,
     spi0_sdi_i,
     spi0_sdo_i,
@@ -104,10 +102,10 @@ module system_wrapper
   inout fixed_io_ps_clk;
   inout fixed_io_ps_porb;
   inout fixed_io_ps_srstb;
-  input [63:0]gpio_i;
-  output [63:0]gpio_o;
   input [7:0] gpio_status;
-  output [63:0]gpio_t;
+  input [8:0]GPIO_0_tri_i;
+  output [8:0]GPIO_0_tri_o;
+  output [8:0]GPIO_0_tri_t;
   input rx_clk_in_n;
   input rx_clk_in_p;
   input [5:0]rx_data_in_n;
@@ -118,8 +116,6 @@ module system_wrapper
   input spi0_clk_i;
   output spi0_clk_o;
   output spi0_csn_0_o;
-  output spi0_csn_1_o;
-  output spi0_csn_2_o;
   input spi0_csn_i;
   input spi0_sdi_i;
   input spi0_sdo_i;
@@ -170,9 +166,6 @@ module system_wrapper
   wire fixed_io_ps_clk;
   wire fixed_io_ps_porb;
   wire fixed_io_ps_srstb;
-  wire [63:0]gpio_i;
-  wire [63:0]gpio_o;
-  wire [63:0]gpio_t;
   wire rx_clk_in_n;
   wire rx_clk_in_p;
   wire [5:0]rx_data_in_n;
@@ -182,9 +175,6 @@ module system_wrapper
   wire spdif;
   wire spi0_clk_i;
   wire spi0_clk_o;
-  wire spi0_csn_0_o;
-  wire spi0_csn_1_o;
-  wire spi0_csn_2_o;
   wire spi0_csn_i;
   wire spi0_sdi_i;
   wire spi0_sdo_i;
@@ -240,10 +230,10 @@ module system_wrapper
         .fixed_io_ps_clk(fixed_io_ps_clk),
         .fixed_io_ps_porb(fixed_io_ps_porb),
         .fixed_io_ps_srstb(fixed_io_ps_srstb),
-        .gpio_i(gpio_i),
-        .gpio_o(gpio_o),
         .gpio_status(gpio_status),
-        .gpio_t(gpio_t),
+        .GPIO_0_tri_i(GPIO_0_tri_i),
+        .GPIO_0_tri_o(GPIO_0_tri_o),
+        .GPIO_0_tri_t(GPIO_0_tri_t),
         .rx_clk_in_n(rx_clk_in_n),
         .rx_clk_in_p(rx_clk_in_p),
         .rx_data_in_n(rx_data_in_n),
@@ -253,8 +243,6 @@ module system_wrapper
         .spi0_clk_i(spi0_clk_i),
         .spi0_clk_o(spi0_clk_o),
         .spi0_csn_0_o(spi0_csn_0_o),
-        .spi0_csn_1_o(spi0_csn_1_o),
-        .spi0_csn_2_o(spi0_csn_2_o),
         .spi0_csn_i(spi0_csn_i),
         .spi0_sdi_i(spi0_sdi_i),
         .spi0_sdo_i(spi0_sdo_i),

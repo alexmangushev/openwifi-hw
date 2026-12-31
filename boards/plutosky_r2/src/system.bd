@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x3D7CD227BC476A9F",
+      "boundary_crc": "0xB08C95020CE770F4",
       "device": "xc7z020clg484-2",
       "name": "system",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
@@ -84,9 +84,11 @@
           "auto_pc": ""
         },
         "m00_couplers": {},
-        "m01_couplers": {}
+        "m01_couplers": {},
+        "m02_couplers": {}
       },
-      "axi_quad_spi_0": ""
+      "axi_quad_spi_0": "",
+      "axi_gpio_0": ""
     },
     "interface_ports": {
       "ddr": {
@@ -170,15 +172,14 @@
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:interface:rgmii:1.0",
         "vlnv": "xilinx.com:interface:rgmii_rtl:1.0"
+      },
+      "GPIO_0": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:gpio:1.0",
+        "vlnv": "xilinx.com:interface:gpio_rtl:1.0"
       }
     },
     "ports": {
-      "spi0_csn_2_o": {
-        "direction": "O"
-      },
-      "spi0_csn_1_o": {
-        "direction": "O"
-      },
       "spi0_csn_0_o": {
         "direction": "O"
       },
@@ -199,21 +200,6 @@
       },
       "spi0_sdi_i": {
         "direction": "I"
-      },
-      "gpio_i": {
-        "direction": "I",
-        "left": "63",
-        "right": "0"
-      },
-      "gpio_o": {
-        "direction": "O",
-        "left": "63",
-        "right": "0"
-      },
-      "gpio_t": {
-        "direction": "O",
-        "left": "63",
-        "right": "0"
       },
       "rx_clk_in_p": {
         "direction": "I"
@@ -4073,7 +4059,7 @@
             "value": "10.000000"
           },
           "PCW_ACT_SPI_PERIPHERAL_FREQMHZ": {
-            "value": "10.000000"
+            "value": "100.000000"
           },
           "PCW_ACT_TPIU_PERIPHERAL_FREQMHZ": {
             "value": "200.000000"
@@ -4131,9 +4117,6 @@
           },
           "PCW_CAN_PERIPHERAL_CLKSRC": {
             "value": "IO PLL"
-          },
-          "PCW_CAN_PERIPHERAL_FREQMHZ": {
-            "value": "23.8095"
           },
           "PCW_CAN_PERIPHERAL_VALID": {
             "value": "0"
@@ -4292,7 +4275,7 @@
             "value": "0"
           },
           "PCW_EN_EMIO_GPIO": {
-            "value": "1"
+            "value": "0"
           },
           "PCW_EN_EMIO_I2C0": {
             "value": "0"
@@ -4316,7 +4299,7 @@
             "value": "0"
           },
           "PCW_EN_EMIO_SPI0": {
-            "value": "0"
+            "value": "1"
           },
           "PCW_EN_EMIO_SPI1": {
             "value": "0"
@@ -4403,7 +4386,7 @@
             "value": "0"
           },
           "PCW_EN_SPI0": {
-            "value": "0"
+            "value": "1"
           },
           "PCW_EN_SPI1": {
             "value": "0"
@@ -4490,13 +4473,7 @@
             "value": "0xE000A000"
           },
           "PCW_GPIO_EMIO_GPIO_ENABLE": {
-            "value": "1"
-          },
-          "PCW_GPIO_EMIO_GPIO_IO": {
-            "value": "64"
-          },
-          "PCW_GPIO_EMIO_GPIO_WIDTH": {
-            "value": "64"
+            "value": "0"
           },
           "PCW_GPIO_HIGHADDR": {
             "value": "0xE000AFFF"
@@ -5357,7 +5334,10 @@
             "value": "0"
           },
           "PCW_SPI0_PERIPHERAL_ENABLE": {
-            "value": "0"
+            "value": "1"
+          },
+          "PCW_SPI0_SPI0_IO": {
+            "value": "EMIO"
           },
           "PCW_SPI1_PERIPHERAL_ENABLE": {
             "value": "0"
@@ -5369,7 +5349,7 @@
             "value": "100"
           },
           "PCW_SPI_PERIPHERAL_VALID": {
-            "value": "0"
+            "value": "1"
           },
           "PCW_S_AXI_ACP_ARUSER_VAL": {
             "value": "31"
@@ -5977,7 +5957,7 @@
         "xci_name": "system_axi_cpu_interconnect_0",
         "parameters": {
           "NUM_MI": {
-            "value": "2"
+            "value": "3"
           }
         },
         "interface_ports": {
@@ -5992,6 +5972,11 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           },
           "M01_AXI": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+          },
+          "M02_AXI": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
@@ -6058,6 +6043,22 @@
           "M01_ARESETN": {
             "type": "rst",
             "direction": "I"
+          },
+          "M02_ACLK": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "M02_AXI"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "M02_ARESETN"
+              }
+            }
+          },
+          "M02_ARESETN": {
+            "type": "rst",
+            "direction": "I"
           }
         },
         "components": {
@@ -6068,7 +6069,7 @@
             "inst_hier_path": "axi_cpu_interconnect/xbar",
             "parameters": {
               "NUM_MI": {
-                "value": "2"
+                "value": "3"
               },
               "NUM_SI": {
                 "value": "1"
@@ -6083,7 +6084,8 @@
                 "mode": "Slave",
                 "bridges": [
                   "M00_AXI",
-                  "M01_AXI"
+                  "M01_AXI",
+                  "M02_AXI"
                 ]
               }
             }
@@ -6300,6 +6302,62 @@
                 ]
               }
             }
+          },
+          "m02_couplers": {
+            "interface_ports": {
+              "M_AXI": {
+                "mode": "Master",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+              },
+              "S_AXI": {
+                "mode": "Slave",
+                "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+              }
+            },
+            "ports": {
+              "M_ACLK": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_BUSIF": {
+                    "value": "M_AXI"
+                  },
+                  "ASSOCIATED_RESET": {
+                    "value": "M_ARESETN"
+                  }
+                }
+              },
+              "M_ARESETN": {
+                "type": "rst",
+                "direction": "I"
+              },
+              "S_ACLK": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_BUSIF": {
+                    "value": "S_AXI"
+                  },
+                  "ASSOCIATED_RESET": {
+                    "value": "S_ARESETN"
+                  }
+                }
+              },
+              "S_ARESETN": {
+                "type": "rst",
+                "direction": "I"
+              }
+            },
+            "interface_nets": {
+              "m02_couplers_to_m02_couplers": {
+                "interface_ports": [
+                  "S_AXI",
+                  "M_AXI"
+                ]
+              }
+            }
           }
         },
         "interface_nets": {
@@ -6321,6 +6379,12 @@
               "m01_couplers/M_AXI"
             ]
           },
+          "m02_couplers_to_axi_cpu_interconnect": {
+            "interface_ports": [
+              "M02_AXI",
+              "m02_couplers/M_AXI"
+            ]
+          },
           "s00_couplers_to_xbar": {
             "interface_ports": [
               "s00_couplers/M_AXI",
@@ -6338,6 +6402,12 @@
               "xbar/M01_AXI",
               "m01_couplers/S_AXI"
             ]
+          },
+          "xbar_to_m02_couplers": {
+            "interface_ports": [
+              "xbar/M02_AXI",
+              "m02_couplers/S_AXI"
+            ]
           }
         },
         "nets": {
@@ -6349,8 +6419,10 @@
               "s00_couplers/M_ACLK",
               "m00_couplers/M_ACLK",
               "m01_couplers/M_ACLK",
+              "m02_couplers/M_ACLK",
               "m00_couplers/S_ACLK",
-              "m01_couplers/S_ACLK"
+              "m01_couplers/S_ACLK",
+              "m02_couplers/S_ACLK"
             ]
           },
           "axi_cpu_interconnect_ARESETN_net": {
@@ -6361,8 +6433,10 @@
               "s00_couplers/M_ARESETN",
               "m00_couplers/M_ARESETN",
               "m01_couplers/M_ARESETN",
+              "m02_couplers/M_ARESETN",
               "m00_couplers/S_ARESETN",
-              "m01_couplers/S_ARESETN"
+              "m01_couplers/S_ARESETN",
+              "m02_couplers/S_ARESETN"
             ]
           }
         }
@@ -6386,6 +6460,26 @@
             "value": "0"
           },
           "Master_mode": {
+            "value": "1"
+          }
+        }
+      },
+      "axi_gpio_0": {
+        "vlnv": "xilinx.com:ip:axi_gpio:2.0",
+        "xci_name": "system_axi_gpio_0_0",
+        "xci_path": "ip/system_axi_gpio_0_0/system_axi_gpio_0_0.xci",
+        "inst_hier_path": "axi_gpio_0",
+        "parameters": {
+          "C_ALL_INPUTS": {
+            "value": "0"
+          },
+          "C_ALL_OUTPUTS": {
+            "value": "0"
+          },
+          "C_GPIO_WIDTH": {
+            "value": "9"
+          },
+          "C_INTERRUPT_PRESENT": {
             "value": "1"
           }
         }
@@ -6414,6 +6508,18 @@
         "interface_ports": [
           "axi_quad_spi_0/AXI_LITE",
           "axi_cpu_interconnect/M01_AXI"
+        ]
+      },
+      "axi_cpu_interconnect_M02_AXI": {
+        "interface_ports": [
+          "axi_cpu_interconnect/M02_AXI",
+          "axi_gpio_0/S_AXI"
+        ]
+      },
+      "axi_gpio_0_GPIO": {
+        "interface_ports": [
+          "GPIO_0",
+          "axi_gpio_0/GPIO"
         ]
       },
       "openwifi_ip_M00_AXI": {
@@ -6739,6 +6845,12 @@
           "txnrx"
         ]
       },
+      "axi_gpio_0_ip2intc_irpt": {
+        "ports": [
+          "axi_gpio_0/ip2intc_irpt",
+          "sys_concat_intc/In12"
+        ]
+      },
       "axi_quad_spi_0_ip2intc_irpt": {
         "ports": [
           "axi_quad_spi_0/ip2intc_irpt",
@@ -6755,12 +6867,6 @@
         "ports": [
           "axi_quad_spi_0/ss_o",
           "openwifi_ip/spi0_csn"
-        ]
-      },
-      "gpio_i_1": {
-        "ports": [
-          "gpio_i",
-          "sys_ps7/GPIO_I"
         ]
       },
       "gpio_status_1": {
@@ -6928,7 +7034,9 @@
           "axi_cpu_interconnect/M00_ACLK",
           "axi_quad_spi_0/s_axi_aclk",
           "axi_quad_spi_0/ext_spi_clk",
-          "axi_cpu_interconnect/M01_ACLK"
+          "axi_cpu_interconnect/M01_ACLK",
+          "axi_cpu_interconnect/M02_ACLK",
+          "axi_gpio_0/s_axi_aclk"
         ]
       },
       "sys_cpu_reset": {
@@ -6948,7 +7056,9 @@
           "axi_cpu_interconnect/S00_ARESETN",
           "axi_cpu_interconnect/M00_ARESETN",
           "axi_quad_spi_0/s_axi_aresetn",
-          "axi_cpu_interconnect/M01_ARESETN"
+          "axi_cpu_interconnect/M01_ARESETN",
+          "axi_cpu_interconnect/M02_ARESETN",
+          "axi_gpio_0/s_axi_aresetn"
         ]
       },
       "sys_ps7_FCLK_CLK2": {
@@ -6970,18 +7080,6 @@
         "ports": [
           "sys_ps7/FCLK_RESET2_N",
           "openwifi_ip/ext_reset_in"
-        ]
-      },
-      "sys_ps7_GPIO_O": {
-        "ports": [
-          "sys_ps7/GPIO_O",
-          "gpio_o"
-        ]
-      },
-      "sys_ps7_GPIO_T": {
-        "ports": [
-          "sys_ps7/GPIO_T",
-          "gpio_t"
         ]
       },
       "tdd_sync_i_1": {
@@ -7322,6 +7420,11 @@
               "SEG_axi_dma_1_Reg": {
                 "address_block": "/openwifi_ip/axi_dma_1/S_AXI_LITE/Reg",
                 "offset": "0x80410000",
+                "range": "64K"
+              },
+              "SEG_axi_gpio_0_Reg": {
+                "address_block": "/axi_gpio_0/S_AXI/Reg",
+                "offset": "0x41200000",
                 "range": "64K"
               },
               "SEG_axi_quad_spi_0_Reg": {
